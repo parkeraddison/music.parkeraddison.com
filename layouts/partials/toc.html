@@ -1,0 +1,18 @@
+{{ $headers := findRE "<h2.*?>.+?</h2>" .Content }}
+{{ if ge (len $headers) 2 }}
+    
+<nav id="toc">
+    <p>
+        Jump to:
+    </p>
+    <ul>
+        {{ range $header := $headers }}
+        <li>
+            <a href="#{{ $header | plainify | anchorize }}">{{ $header | plainify | lower }}</a>
+        </li>
+        {{ end }}
+    </ul>
+</nav>
+{{ else }}
+<div style="height: 4em;"></div>
+{{ end }}

@@ -1,0 +1,15 @@
+<section id="song">
+    <h2 id="chords">Chords</h2>
+    <div class="song" lang="{{ .Get "lang" }}">
+        <div class="controls">
+            <button id="toggle">Show all / Show on hover</button>
+        </div>
+        {{- range (split (strings.TrimPrefix "\n" .Inner) "\n\n") -}}
+        {{ if and (hasPrefix . "[") (not (hasPrefix . "[...]")) }}
+        <div class="structure">{{ if ne . "[]" }}{{ . }}{{ end }}</div>
+        {{ else }}
+        <div class="phrase">{{ . | safeHTML }}</div>
+        {{ end }}
+        {{ end }}
+    </div>
+</section>

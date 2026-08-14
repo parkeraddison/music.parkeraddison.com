@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="{{ $.Site.Language }}">
+<head>
+    {{ partial "head" . }}
+</head>
+<body>
+    {{ partial "header" . }}
+    <main>
+    {{ block "main" . }}
+    {{ end }}
+    </main>
+    {{ partial "footer" . }}
+
+</body>
+
+
+{{ $js := resources.Get "main.js" }}
+<script src="{{ $js.Permalink }}"></script>
+</html>

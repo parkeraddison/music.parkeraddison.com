@@ -1,0 +1,48 @@
+{{ define "main" }}
+    <h1>{{ .Title }}
+        <p class="updated">Updated: {{ .Lastmod.Format "2006-01-02" }}</p>
+    </h1>
+    {{ if eq .Type "songs" }}
+        <div id="song-precontent">
+        {{ partial "toc" . }}
+        <table id="song-info">
+            <tr>
+                <th>Album:</th>
+                <td>{{ .Params.album }}</td>
+                <td rowspan="4"><img src='{{ printf "album-images/%s.jpg" (.Params.album | urlize) | absURL }}' height=100
+                        width=100 alt="{{ .Params.album }} album cover"></td>
+            </tr>
+            <tr>
+                <th>Song:</th>
+                <td>{{ .Params.song }}</td>
+            </tr>
+            <tr>
+                <th>Artist{{- if gt (len .Params.artists) 1 -}}s{{- end -}}:</th>
+                <td>{{ delimit .Params.artists ", " }}</td>
+            </tr>
+            {{ if isset .Params "link" }}
+                {{ $link := split .Params.link "," }}
+                <tr>
+                    <th>Links:</th>
+                    <td>
+                        {{ range $l := $link }}
+                        {{ $ll := split $l ";" }}
+                        <a href="{{ index $ll 1 }}">{{ index $ll 0 }}</a>
+                        {{ end }}
+                    </td>
+                </tr>
+            {{ end }}
+        </table>
+        <br>
+        {{ if isset .Params "link" }}
+            {{ $link := split .Params.link "," }}
+            {{ if hasPrefix (index $link 0) "YouTube" }}
+                {{ $videoId := strings.TrimPrefix "watch?v=" (index (findRE "watch\\?v=(.*)" (index $link 0)) 0) }}
+                <iframe id="song-video" width="250" height="150" src="https://www.youtube-nocookie.com/embed/{{ $videoId }}"
+                    frameborder="0" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            {{ end }}
+        {{ end }}
+        </div>
+    {{ end }}
+    <div id="song-content">{{ .Content }}</div>
+{{ end }}

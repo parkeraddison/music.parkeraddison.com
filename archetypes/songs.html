@@ -1,0 +1,9 @@
+---
+title: {{ .Name }}
+date: {{ .Date }}
+song: {{ index (split .Name " - ") 0 }}
+artists: [{{ index (split .Name " - ") 1 }}]
+album: 
+image: 
+link: 
+---

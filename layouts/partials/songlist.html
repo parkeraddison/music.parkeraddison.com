@@ -1,0 +1,46 @@
+<div class="song-list">
+    <!-- Src: https://discourse.gohugo.io/t/lists-of-content-divided-by-posts-first-letter/8534 -->
+    {{ $letters := split "ABCDEFGHIJKLMNOPQRSTUVWXYZ" "" }}
+
+    <!-- Add navigation to letter -->
+    <ol class="letter-jumper">
+    {{ range $letters }}
+        <li><a href="#{{ . }}">{{ . }}</a></li>
+    {{ end }}
+    </ol>
+
+    {{ $scratch := newScratch }}
+    {{ range sort .ByTitle }}
+        {{ $firstChar := substr .Title 0 1 | upper }}
+        {{ if $firstChar | in $letters }}
+            {{ $currLetter := $scratch.Get "currLetter" }}
+            {{ if ne $firstChar $currLetter }}
+                {{ $scratch.Set "currLetter" $firstChar }}
+                <h2 class="letter" id="{{ $firstChar }}">{{ $firstChar }}</h2>
+            {{ end }}
+
+            <article>
+                <h1>
+                    <a href="{{ .Permalink | relURL }}">{{ .Title | markdownify }}</a>
+                    <p class="updated">Updated: {{ .Lastmod.Format "2006-01-02" }}</p>
+                </h1>
+                <span class="artists">
+                    {{/*  Artists:  */}}
+                    {{ range $artist := .Params.artists }}
+                    <a href="{{ printf "/artists/%s/" $artist }}">{{ $artist }}</a>
+                    {{ end }}
+                </span>
+            </article>
+        {{ end }}
+    {{ end }}
+</div>
+<script>
+// For each letter that has no heading, disable its jump link
+const lettersToRemove = new Set('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''));
+document.querySelectorAll('.letter').forEach(function(elem) {
+    lettersToRemove.delete(elem.id);
+});
+lettersToRemove.forEach(function(elem) {
+    document.querySelector(`a[href="#${elem}"]`).classList.add('disabled');
+});
+</script>

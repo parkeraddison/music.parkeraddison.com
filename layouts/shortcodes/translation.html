@@ -1,0 +1,8 @@
+<section id="translation">
+    <h2 id="translation">Translation</h2>
+    <div class="translation" lang="{{ .Get "lang" }}">
+        {{- range (split (trim .Inner "\n") "\n\n") -}}
+        <div class="phrase">{{ . | safeHTML }}</div>
+        {{- end -}}
+    </div>
+</section>

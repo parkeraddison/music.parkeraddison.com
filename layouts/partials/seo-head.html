@@ -1,0 +1,58 @@
+{{- if eq .Type "songs" -}}
+{{- $songArtist := split .Title " - " -}}
+{{- $song := index $songArtist 0 -}}
+{{- $artist := index $songArtist 1 -}}
+
+<meta property="og:type" content="music.song">
+
+<title>{{ printf "%s Chords and Lyrics by %s :: %s" $song $artist $.Site.Title }}</title>
+<meta property="og:title" content="{{ printf "%s - %s (Chords)" $artist $song }}">
+
+<meta name="description"
+    content="{{ printf "By-ear transcription of chords and lyrics for %s by %s. Transcribed by Parker Addison." $song $artist }}">
+<meta property="og:description"
+    content="{{ printf "By-ear transcription of chords and lyrics for %s by %s. Transcribed by Parker Addison." $song $artist }}">
+
+<meta property="og:image" content="{{ printf "album-images/%s.jpg" (.Params.album | urlize) | absURL }}">
+
+<meta name="keywords" content="{{ delimit (slice .Title $artist $song "chords" "lyrics" "cifras" "letras" "bossa nova" "parker addison") ", " }}">
+
+<script type="application/ld+json">
+    {
+      "@context":"http://schema.org",
+      "@type":"MusicRecording",
+      "byArtist": {
+        "@context":"http://schema.org",
+        "@type":"MusicGroup",
+        "name":"{{ $artist }}",
+        "url":"{{ printf "/artists/%s/" (index .Params.artists 0 | urlize) | absURL }}"
+      },
+      "name":"{{ $song }}",
+      "url":"{{ .Permalink | absURL }}"
+      ,"datePublished": "{{ .PublishDate.Format "2006-01-02T15:04:05" }}"
+      ,"dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05" }}"
+    }
+    </script>
+<script type="application/ld+json">
+    {
+      "@context":"http://schema.org",
+      "@type":"CreativeWork",
+      "name":"{{ $song }}"
+    }
+    </script>
+
+<script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "WebSite",
+        "name": "{{ .Site.Title }}",
+        {{- with .Site.Params.alternatePageName }}"alternateName": "{{ . }}",{{- end }}
+        "url": "{{ .Site.BaseURL }}"
+    }
+</script>
+
+{{- else -}}
+
+<title>{{ if .IsHome }}{{ $.Site.Title }}{{ else }}{{ .Title }} :: {{ $.Site.Title }}{{ end }}</title>
+
+{{- end -}}

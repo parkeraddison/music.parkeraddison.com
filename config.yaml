@@ -1,0 +1,14 @@
+baseURL: https://music.parkeraddison.com/
+languageCode: en-us
+title: parker's bossa nova chords and lyrics
+
+assetDir: assets
+
+disableKinds: ["section"]
+taxonomies:
+    artists: artists
+    
+frontmatter:
+    lastmod: ["lastmod", ":fileModTime"]
+        
+enableRobotsTXT: true

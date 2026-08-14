@@ -1,0 +1,16 @@
+{{ if eq .Type "songs" }}
+<div class="endnote">
+    <p>This is a by-ear guitar transcription of {{ .Params.song }} as interpreted by {{ index .Params.artists 0 }}. There are quite possibly some mistakes in the chords or lyrics, but I tried my best! If you spot a fix or found this helpful, <a href="mailto:parkergreymusic@gmail.com">let me know</a> :)</p>
+    <p>
+        Thanks / Obrigado, and happy playing.
+    </p>
+</div>
+{{ end }}
+<footer>
+    <p>
+        <a href="https://parkeraddison.com">
+            <img src="{{ "parker-headshot-small.jpg" | absURL }}" />
+            Made by Parker</a>,
+        <a href="https://github.com/parkeraddison/"><code>&lt;/&gt;</code> on GitHub</a>
+    </p>
+</footer>

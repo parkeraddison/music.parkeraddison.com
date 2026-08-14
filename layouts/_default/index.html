@@ -1,0 +1,6 @@
+{{ define "main" }}
+    <div class="intro">
+        {{ .Content }}
+    </div>
+    {{ partial "songlist" (where .Site.RegularPages "Type" "songs") }}
+{{ end }}
